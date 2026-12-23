@@ -1,26 +1,67 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbfaf7;
+  --foreground: #111111;
+  --card: #fdfdfc;
+  --muted: #8b8a87;
+  --line: #ebe9e4;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  /* The hero component inlines these two families (see orbit-cards-hero.tsx). */
+  --font-sans: "Orbit Inter", Inter, system-ui, sans-serif;
+  --font-serif: "Orbit Newsreader", Newsreader, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* phone hero orbit */
+@keyframes mh-x {
+  from { transform: translateX(-42%); }
+  to { transform: translateX(42%); }
+}
+@keyframes mh-y {
+  from { transform: translateY(-40%); }
+  to { transform: translateY(40%); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  /* Elements sliding in from the side must not widen the page. */
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

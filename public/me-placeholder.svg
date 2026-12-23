@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 537" width="720" height="537">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6e4df"/>
+      <stop offset="1" stop-color="#cdcbc5"/>
+    </linearGradient>
+  </defs>
+  <!-- Replace this file with your own transparent cut-out: put it at public/me.webp and set heroImage="/me.webp" in src/app/page.tsx -->
+  <path d="M95 537C95 425 215 385 360 385s265 40 265 152z" fill="url(#g)"/>
+  <rect x="318" y="330" width="84" height="70" rx="30" fill="url(#g)"/>
+  <ellipse cx="360" cy="240" rx="98" ry="115" fill="url(#g)"/>
+</svg>
