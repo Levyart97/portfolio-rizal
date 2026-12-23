@@ -47,7 +47,7 @@ const guides: Record<string, SkillGuide> = {
     analogy: "Like asking a librarian: you say what you want, not which shelf to walk to.",
     uses: ["Finding specific records quickly", "Adding and updating data", "Making reports, totals and averages"],
     example: "SELECT name FROM customers WHERE city = 'Surabaya' lists every customer in Surabaya.",
-    video: "what-is-sql",
+    video: "what-is-sql-motion",
   },
   "PostgreSQL": {
     slug: "postgresql", name: "PostgreSQL", tagline: "A free, dependable place to keep data.",
