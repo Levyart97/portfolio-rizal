@@ -11,9 +11,12 @@ export interface TabItem {
   fx?: NimbusFx;
 }
 
+/** Last open tab, kept while browsing so "back" returns to it. A full page load starts at 0, like the static HTML. */
+let lastActive = 0;
+
 /** Tabs on a liquid-glass pill. On phones the pill shows icons only and the active label is shown above the panel. */
 export function Tabs({ items, className }: { items: TabItem[]; className?: string }) {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => lastActive);
   const current = items[active] ?? items[0];
 
   return (
@@ -23,7 +26,10 @@ export function Tabs({ items, className }: { items: TabItem[]; className?: strin
           ariaLabel="Skill groups"
           size="md"
           active={active}
-          onChange={(i) => setActive(i)}
+          onChange={(i) => {
+            lastActive = i;
+            setActive(i);
+          }}
           items={items.map((t) => ({ label: t.label, icon: t.icon && NimbusIcons[t.icon], fx: t.fx }))}
         />
       </div>

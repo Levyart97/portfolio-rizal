@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Download, Mail, MapPin, Award, GraduationCap } from "lucide-react";
 import type { ReactNode } from "react";
 import { CountUp } from "@/components/ui/animated-counter";
@@ -19,6 +20,7 @@ const GROUP_ICONS: Record<string, { icon: NimbusIconName; fx: NimbusFx }> = {
 import { Timeline } from "@/components/ui/timeline";import {
   certifications, education, experience, languages, marqueeSkills, profile, projects, skillGroups, stats,
 } from "./data";
+import { skillHref } from "./skill-guides";
 
 const pill = "rounded-full bg-background px-3.5 py-1.5 text-[13px] font-medium text-foreground/80 shadow-[inset_0_0_0_1px_var(--line)]";
 
@@ -144,16 +146,17 @@ export function Skills() {
       <Reveal from="zoom">
         <Marquee seconds={55}>
           {marqueeSkills.map((s) => (
-            <span key={s} className="whitespace-nowrap rounded-full bg-card px-5 py-2.5 text-[14.5px] font-medium tracking-tight shadow-[0_0_0_1px_rgba(0,0,0,.05)]">
+            // Out of the tab order: the ticker repeats its items, and every page is also linked in the tabs below.
+            <Link key={s} href={skillHref(s)} prefetch={false} tabIndex={-1} className="whitespace-nowrap rounded-full bg-card px-5 py-2.5 text-[14.5px] font-medium tracking-tight shadow-[0_0_0_1px_rgba(0,0,0,.05)]">
               {s}
-            </span>
+            </Link>
           ))}
         </Marquee>
         <Marquee seconds={65} reverse className="mt-3">
           {[...marqueeSkills].reverse().map((s) => (
-            <span key={s} className="whitespace-nowrap rounded-full bg-transparent px-5 py-2.5 text-[14.5px] font-medium tracking-tight text-foreground/60 shadow-[inset_0_0_0_1px_var(--line)]">
+            <Link key={s} href={skillHref(s)} prefetch={false} tabIndex={-1} className="whitespace-nowrap rounded-full bg-transparent px-5 py-2.5 text-[14.5px] font-medium tracking-tight text-foreground/60 shadow-[inset_0_0_0_1px_var(--line)]">
               {s}
-            </span>
+            </Link>
           ))}
         </Marquee>
       </Reveal>
@@ -165,17 +168,22 @@ export function Skills() {
               label: g.label,
               ...GROUP_ICONS[g.id],
               content: (
+                <>
+                <p className="mb-4 text-center text-[13.5px] text-[#6f6e6b] sm:text-left">Tap one to see what it is.</p>
                 <ul className="flex flex-wrap gap-2.5">
                   {g.items.map((it, i) => (
                     <li
                       key={it}
                       style={{ animationDelay: `${i * 70}ms` }}
-                      className="animate-in fade-in zoom-in-90 slide-in-from-bottom-3 fill-mode-both duration-500 rounded-2xl bg-card px-4 py-2.5 text-[14.5px] shadow-[0_0_0_1px_rgba(0,0,0,.05)] transition-transform hover:-translate-y-1 hover:shadow-[0_0_0_1px_rgba(0,0,0,.08),0_10px_20px_-12px_rgba(0,0,0,.25)]"
+                      className="animate-in fade-in zoom-in-90 slide-in-from-bottom-3 fill-mode-both duration-500 rounded-2xl bg-card text-[14.5px] shadow-[0_0_0_1px_rgba(0,0,0,.05)] transition-transform hover:-translate-y-1 hover:shadow-[0_0_0_1px_rgba(0,0,0,.08),0_10px_20px_-12px_rgba(0,0,0,.25)]"
                     >
-                      {it}
+                      <Link href={skillHref(it)} prefetch={false} className="flex items-center gap-1.5 rounded-2xl px-4 py-2.5 active:bg-[#f3f9e4]">
+                        {it} <ArrowUpRight className="size-3.5 text-muted" aria-hidden />
+                      </Link>
                     </li>
                   ))}
                 </ul>
+                </>
               ),
             }))}
           />
