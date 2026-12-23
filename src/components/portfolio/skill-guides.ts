@@ -13,6 +13,8 @@ export interface SkillGuide {
   uses: string[];
   /** A concrete situation. */
   example: string;
+  /** Name of a 9:16 video in public/videos (.mp4, with a .webp poster). */
+  video?: string;
 }
 
 /** Keys are the exact labels used in data.ts (skillGroups and marqueeSkills). */
@@ -45,6 +47,7 @@ const guides: Record<string, SkillGuide> = {
     analogy: "Like asking a librarian: you say what you want, not which shelf to walk to.",
     uses: ["Finding specific records quickly", "Adding and updating data", "Making reports, totals and averages"],
     example: "SELECT name FROM customers WHERE city = 'Surabaya' lists every customer in Surabaya.",
+    video: "what-is-sql",
   },
   "PostgreSQL": {
     slug: "postgresql", name: "PostgreSQL", tagline: "A free, dependable place to keep data.",

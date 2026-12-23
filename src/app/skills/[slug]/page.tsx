@@ -45,6 +45,20 @@ export default async function SkillPage({ params }: Props) {
         <p className="mt-4 text-[19px] leading-snug text-[#6f6e6b]">{guide.tagline}</p>
       </header>
 
+      {guide.video && (
+        <video
+          controls
+          playsInline
+          preload="metadata"
+          poster={`/videos/${guide.video}.webp`}
+          src={`/videos/${guide.video}.mp4`}
+          width={1080}
+          height={1920}
+          aria-label={`Video: What is ${guide.name}?`}
+          className="mx-auto mt-8 aspect-[9/16] h-auto w-full max-w-[400px] rounded-3xl bg-card shadow-[0_0_0_1px_rgba(0,0,0,.07)]"
+        />
+      )}
+
       <Image
         src={`/skills/${guide.slug}.webp`}
         alt={`Illustration of ${guide.name}`}
